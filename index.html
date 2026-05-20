@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Здоровье · Ассистент</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/tabler-icons.min.css">
+<style>
+:root{--bg:#fff;--bg2:#f7f7f5;--bg3:#f0f0ec;--text:#1a1a18;--text2:#5a5a55;--text3:#9a9a92;--border:#e8e8e2;--green:#3B6D11;--gbg:#EAF3DE;--gbar:#97C459;--amber:#854F0B;--abg:#FAEEDA;--abar:#FAC775;--red:#A32D2D;--rbg:#FCEBEB;--rbar:#F7C1C1;--r:10px;--rs:6px;--f:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg2);color:var(--text);min-height:100vh}
+.page{max-width:920px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:20px;font-weight:600}.sub{font-size:13px;color:var(--text2);margin:3px 0 1.5rem}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto}
+.tab{font-size:13px;padding:9px 14px;cursor:pointer;color:var(--text2);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:var(--f);white-space:nowrap}
+.tab.active{color:var(--text);border-bottom-color:var(--text);font-weight:500}
+.panel{display:none}.panel.active{display:block}
+input[type=date],input[type=number],input[type=text]{font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg);color:var(--text);font-family:var(--f)}
+input:focus,textarea:focus{outline:none;border-color:#aaa}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--border);border-radius:var(--rs);background:transparent;cursor:pointer;font-size:13px;color:var(--text);font-family:var(--f)}
+.btn:hover{background:var(--bg2)}.btn.p{background:var(--text);color:var(--bg);border-color:var(--text)}.btn.p:hover{opacity:.85}
+.btn-row{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.empty{text-align:center;padding:3rem;color:var(--text3);font-size:13px}.empty i{font-size:28px;display:block;margin-bottom:8px}
+.smsg{display:none;margin-top:8px;font-size:13px;color:var(--green)}
+.or{text-align:center;font-size:12px;color:var(--text3);margin:.75rem 0;display:flex;align-items:center;gap:8px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--border)}
+.drow{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.drow label{font-size:13px;color:var(--text2)}
+.grp{margin-bottom:8px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.gh{padding:10px 14px;background:var(--bg2);cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.gh span{font-size:13px;font-weight:500}.gc{font-size:11px;color:var(--text3);margin-left:6px;font-weight:400}
+.chev{font-size:12px;color:var(--text3);transition:transform .2s}.gh.open .chev{transform:rotate(180deg)}
+.gb{padding:0 14px}.gb.h{display:none}
+.mr{display:grid;grid-template-columns:1fr 110px 140px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.mr:last-child{border-bottom:none}
+.ml{font-size:13px;color:var(--text2)}.ml small{font-size:11px;color:var(--text3);display:block;margin-top:1px}
+.mi{width:100%}.auto{background:var(--bg2)!important;color:var(--text3)!important}
+.rh{font-size:11px;color:var(--text3);text-align:right;line-height:1.5}
+.cadd{display:flex;gap:6px;padding:10px 0}
+.cadd input:nth-child(1){flex:1}.cadd input:nth-child(2){width:90px}.cadd input:nth-child(3){width:70px}
+.crow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2)}
+.crow button{background:none;border:none;cursor:pointer;color:var(--text3)}
+.sum{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.sp{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:500}
+.sp.ok{background:var(--gbg);color:var(--green)}.sp.warn{background:var(--abg);color:var(--amber)}.sp.alert{background:var(--rbg);color:var(--red)}
+.tbl{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--bg);margin-bottom:1.25rem}
+.th,.tr2{display:grid;grid-template-columns:155px 100px 80px 80px 78px 110px 28px;gap:5px;padding:8px 12px;align-items:center}
+.th{background:var(--bg2);border-bottom:1px solid var(--border)}.th span{font-size:11px;font-weight:500;color:var(--text3)}
+.trow{border-bottom:1px solid var(--border)}.trow:last-child{border-bottom:none}
+.tgsep{padding:5px 12px;background:var(--bg2);border-bottom:1px solid var(--border);font-size:11px;font-weight:500;color:var(--text3)}
+.tr2{cursor:pointer}.tr2:hover{background:var(--bg2)}
+.tn{font-size:12px;font-weight:500}.tn small{font-size:10px;color:var(--text3);font-weight:400;display:block}
+.tref{font-size:10px;color:var(--text3);line-height:1.4}
+.tv{font-size:13px;color:var(--text2)}.tv.cur{font-weight:500;color:var(--text)}.tv.nd{color:var(--text3);font-size:12px}
+.badge{display:inline-flex;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:500}
+.badge.ok{background:var(--gbg);color:var(--green)}.badge.warn{background:var(--abg);color:var(--amber)}.badge.alert{background:var(--rbg);color:var(--red)}.badge.nd{background:var(--bg2);color:var(--text3)}
+.tdir{font-size:11px;display:flex;align-items:center;gap:2px}
+.tdir.imp{color:var(--green)}.tdir.wor{color:var(--red)}.tdir.stb{color:var(--text3)}
+.xbtn{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;color:var(--text3);line-height:22px;text-align:center}
+.det{padding:12px 14px;background:var(--bg2);border-top:1px solid var(--border);display:none}.det.show{display:block}
+.dh{display:flex;align-items:center;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.dd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dd.ok{background:var(--gbar)}.dd.warn{background:var(--abar)}.dd.alert{background:var(--rbar)}.dd.nd{background:var(--border)}
+.dh .dv{font-size:11px;color:var(--text3)}.dh .da{font-size:10px;color:var(--text3)}
+.drec{font-size:13px;padding:10px 12px;background:var(--bg);border-radius:var(--rs);border:1px solid var(--border);color:var(--text2);line-height:1.65;margin-bottom:8px}
+.mc{border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;background:var(--bg);margin-bottom:8px}
+.mch{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.mct{font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px}
+.mcv{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+.mcv.low{background:var(--rbg);color:var(--red)}.mcv.mid{background:var(--abg);color:var(--amber)}.mcv.high{background:var(--gbg);color:var(--green)}
+.scr{display:flex;gap:4px}
+.sb{flex:1;height:36px;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg2);cursor:pointer;font-size:12px;font-weight:500;color:var(--text3);font-family:var(--f)}
+.sb.sl{background:var(--red)!important;border-color:var(--red)!important;border-width:2px!important;color:#fff!important;font-weight:700!important}
+.sb.sm{background:var(--amber)!important;border-color:var(--amber)!important;border-width:2px!important;color:#fff!important;font-weight:700!important}
+.sb.sh{background:var(--green)!important;border-color:var(--green)!important;border-width:2px!important;color:#fff!important;font-weight:700!important}
+.cmt{display:none;margin-top:8px}
+.cmt textarea{width:100%;min-height:44px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg2);color:var(--text);font-family:var(--f);resize:none}
+.rr{display:flex;gap:6px}
+.rb{flex:1;padding:9px 0;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg2);cursor:pointer;font-size:13px;color:var(--text2);font-family:var(--f);text-align:center}
+.rb.sel{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important;border-width:2px!important;font-weight:500!important}
+.rb.sel::before{content:"checkmark "}
+.tg{display:flex;flex-wrap:wrap;gap:5px}
+.tp{padding:5px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg2);cursor:pointer;font-size:12px;color:var(--text2);font-family:var(--f)}
+.tp.sel{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important;border-width:2px!important;font-weight:500!important}
+.tp.sel::before{content:"checkmark "}
+.tlbl{font-size:11px;font-weight:500;color:var(--text3);margin:1rem 0 8px;letter-spacing:.04em}
+.tdate{font-size:13px;color:var(--text2);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.scards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.sc{border:1px solid var(--border);border-radius:var(--r);padding:14px;background:var(--bg);text-align:center}
+.sv{font-size:30px;font-weight:600;line-height:1}
+.sv.low{color:var(--red)}.sv.mid{color:var(--amber)}.sv.high{color:var(--green)}.sv.nd{color:var(--text3)}
+.sl2{font-size:12px;color:var(--text3);margin-top:4px}
+.atbl{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--bg);margin-bottom:1.25rem}
+.ath,.atm{display:grid;grid-template-columns:1fr 65px 65px 65px 90px 28px;gap:5px;padding:8px 12px;align-items:center}
+.ath{background:var(--bg2);border-bottom:1px solid var(--border)}.ath span{font-size:11px;font-weight:500;color:var(--text3)}
+.atr{border-bottom:1px solid var(--border)}.atr:last-child{border-bottom:none}
+.atm{cursor:pointer}.atm:hover{background:var(--bg2)}
+.an{font-size:13px;font-weight:500}
+.av{font-size:13px;text-align:center;font-weight:500}
+.av.low{color:var(--red)}.av.mid{color:var(--amber)}.av.high{color:var(--green)}.av.nd{color:var(--text3);font-weight:400;font-size:12px}
+.at2{font-size:11px;display:flex;align-items:center;gap:2px}
+.at2.imp{color:var(--green)}.at2.wor{color:var(--red)}.at2.stb{color:var(--text3)}
+.axb{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;color:var(--text3);line-height:22px;text-align:center}
+.adt{padding:12px 14px;background:var(--bg2);border-top:1px solid var(--border);display:none}.adt.show{display:block}
+.adots{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.adot{width:8px;height:8px;border-radius:50%}
+.adot.high{background:var(--gbar)}.adot.mid{background:var(--abar)}.adot.low{background:var(--rbar)}.adot.nd{background:var(--border)}
+.stlay{display:grid;grid-template-columns:180px 1fr;gap:1.5rem;align-items:start;margin-bottom:1.5rem}
+.sbig{font-size:56px;font-weight:700;line-height:1;margin-bottom:2px}
+.slbl{font-size:14px;color:var(--text2)}
+.tbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:1rem}
+.tbadge.imp{background:var(--gbg);color:var(--green)}.tbadge.stb{background:var(--bg2);color:var(--text2)}.tbadge.wor{background:var(--rbg);color:var(--red)}
+.zl{display:flex;flex-direction:column;gap:10px}
+.zr{display:flex;align-items:center;gap:10px}
+.zn{font-size:12px;color:var(--text2);width:120px;flex-shrink:0}
+.zw{flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.zb{height:100%;border-radius:4px;transition:width .6s}
+.zb.high{background:var(--gbar)}.zb.mid{background:var(--abar)}.zb.low{background:var(--rbar)}
+.zs{font-size:11px;color:var(--text3);width:30px;text-align:right}
+.sigs{margin-bottom:1.25rem}
+.si{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2)}
+.si:last-child{border-bottom:none}
+.sd{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.sd.low{background:var(--rbar)}.sd.mid{background:var(--abar)}.sd.high{background:var(--gbar)}
+.seclbl{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.05em;margin:1.25rem 0 10px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Здоровье <span style="font-weight:400">· Ассистент</span></h1>
+<p class="sub">Анализы, самочувствие и общая картина — всё в одном месте</p>
+<div class="tabs">
+  <button class="tab active" onclick="showTab('tracker',this)">Самочувствие</button>
+  <button class="tab" onclick="showTab('analytics',this)">Аналитика</button>
+  <button class="tab" onclick="showTab('input',this)">Ввод анализа</button>
+  <button class="tab" onclick="showTab('table',this)">Таблица</button>
+  <button class="tab" onclick="showTab('state',this)">Состояние</button>
+</div>
+<div id="panel-tracker" class="panel active"></div>
+<div id="panel-analytics" class="panel"></div>
+<div id="panel-input" class="panel">
+  <div class="drow"><label>Дата анализа</label><input type="date" id="aDate"></div>
+  <div id="grpsC"></div>
+  <div class="grp" style="margin-top:8px">
+    <div class="gh" onclick="tog(this)"><span>Дополнительные показатели <span class="gc">свои поля</span></span><i class="ti ti-chevron-down chev"></i></div>
+    <div class="gb h"><div id="crows"></div>
+      <div class="cadd">
+        <input type="text" id="cN" placeholder="Название">
+        <input type="number" id="cV" placeholder="Значение" step="any">
+        <input type="text" id="cU" placeholder="Ед.">
+        <button class="btn" onclick="addC()"><i class="ti ti-plus"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn p" onclick="saveA()"><i class="ti ti-device-floppy"></i> Сохранить</button>
+    <button class="btn" onclick="demoFill()"><i class="ti ti-test-pipe"></i> Демо</button>
+    <button class="btn" onclick="clrForm()"><i class="ti ti-trash"></i> Очистить</button>
+  </div>
+  <div class="smsg" id="smsg"><i class="ti ti-check"></i> Сохранено — перейдите в Таблицу</div>
+</div>
+<div id="panel-table" class="panel"><div id="tblC"></div></div>
+<div id="panel-state" class="panel"></div>
+</div>
+<script>
+var G=[
+  {id:'oak',label:'Общий анализ крови',markers:[
+    {key:'hgb',label:'Гемоглобин',unit:'г/л',refMin:130,refMax:170},
+    {key:'wbc',label:'Лейкоциты',unit:'x10/л',refMin:4.0,refMax:9.0},
+    {key:'plt',label:'Тромбоциты',unit:'x10/л',refMin:180,refMax:320},
+    {key:'neut',label:'Нейтрофилы',unit:'%',refMin:45,refMax:70},
+    {key:'lymph',label:'Лимфоциты',unit:'%',refMin:20,refMax:40}
+  ]},
+  {id:'inflam',label:'Воспаление',markers:[
+    {key:'hscrp',label:'hs-СРБ',unit:'мг/л',refMax:1.0,dir:'lower'}
+  ]},
+  {id:'meta',label:'Метаболизм',markers:[
+    {key:'glucose',label:'Глюкоза натощак',unit:'ммоль/л',refMin:3.9,refMax:5.6},
+    {key:'insulin',label:'Инсулин натощак',unit:'мкЕд/мл',refMax:8,dir:'lower'},
+    {key:'homa',label:'HOMA-IR',unit:'',refMax:2.5,dir:'lower',auto:true}
+  ]},
+  {id:'lipids',label:'Липидограмма',markers:[
+    {key:'apob',label:'АпоВ',unit:'г/л',refMax:1.0,dir:'lower'},
+    {key:'apoa1',label:'АпоА1',unit:'г/л',refMin:1.2,dir:'higher'},
+    {key:'ldl',label:'ЛПНП',unit:'ммоль/л',refMax:3.0,dir:'lower'},
+    {key:'hdl',label:'ЛПВП',unit:'ммоль/л',refMin:1.0,dir:'higher'},
+    {key:'trig',label:'Триглицериды',unit:'ммоль/л',refMax:1.7,dir:'lower'}
+  ]},
+  {id:'thyroid',label:'Щитовидная железа',markers:[
+    {key:'tsh',label:'ТТГ',unit:'мЕд/л',refMin:0.4,refMax:4.0},
+    {key:'ft3',label:'Т3 свободный',unit:'пмоль/л',refMin:3.1,refMax:6.8},
+    {key:'ft4',label:'Т4 свободный',unit:'пмоль/л',refMin:9.0,refMax:20.0}
+  ]},
+  {id:'hormones',label:'Половые гормоны',markers:[
+    {key:'tt',label:'Тестостерон общий',unit:'нмоль/л',refMin:12,refMax:35,dir:'higher'},
+    {key:'ftest',label:'Тестостерон своб.',unit:'пг/мл',refMin:8.7,refMax:25.1,dir:'higher'},
+    {key:'shbg',label:'ГСПГ',unit:'нмоль/л',refMin:13,refMax:71}
+  ]},
+  {id:'cortisol',label:'Стресс-ось',markers:[
+    {key:'cort',label:'Кортизол утренний',unit:'нмоль/л',refMin:171,refMax:536}
+  ]},
+  {id:'nutrients',label:'Нутриенты',markers:[
+    {key:'vitd',label:'Витамин D',unit:'нг/мл',refMin:30,refMax:100,dir:'higher'},
+    {key:'mgrbc',label:'Магний (эритроц.)',unit:'ммоль/л',refMin:1.65,refMax:2.65}
+  ]},
+  {id:'iron',label:'Железо',markers:[
+    {key:'ferr',label:'Ферритин',unit:'нг/мл',refMin:30,refMax:300},
+    {key:'feser',label:'Железо сывор.',unit:'мкмоль/л',refMin:11,refMax:30},
+    {key:'transf',label:'Трансферрин',unit:'г/л',refMin:2.0,refMax:3.6},
+    {key:'tsat',label:'Насыщение трансф.',unit:'%',refMin:20,refMax:45}
+  ]},
+  {id:'methyl',label:'Метилирование',markers:[
+    {key:'hcy',label:'Гомоцистеин',unit:'мкмоль/л',refMax:10,dir:'lower'},
+    {key:'b12',label:'Витамин B12',unit:'пмоль/л',refMin:148,refMax:740,dir:'higher'},
+    {key:'folate',label:'Фолат',unit:'нмоль/л',refMin:7,refMax:45,dir:'higher'}
+  ]}
+];
+var AM={};
+G.forEach(function(g){g.markers.forEach(function(m){AM[m.key]=m;});});
+
+var REC={
+  hgb:{low:'Гемоглобин снижен — объясняет усталость и одышку. Проверить ферритин и B12.',high:'Повышен. Проверить обезвоживание.',ok:'В норме.'},
+  wbc:{low:'Лейкопения — иммунитет ослаблен. Консультация врача.',high:'Повышены — вероятно воспаление.',ok:'В норме.'},
+  plt:{low:'Тромбоцитопения. Требует обследования.',high:'Повышены.',ok:'В норме.'},
+  hscrp:{high:'Тихое воспаление. Снижает гормоны, замедляет восстановление. Сон 7-9 ч, убрать сахар, рыбий жир 2-4 г/сут.',warn:'На границе. Улучшить сон и питание.',ok:'Воспаления нет.'},
+  glucose:{high:'Сахар выше нормы. Меньше сладкого, больше движения.',ok:'В норме.'},
+  insulin:{high:'Инсулина слишком много. Снизить углеводы, силовые тренировки.',ok:'В норме.'},
+  homa:{high:'Инсулинорезистентность — обратимо. Силовые 3 раза в нед, меньше быстрых углеводов.',warn:'Пограничная зона.',ok:'В норме.'},
+  apob:{high:'Много плохих частиц в крови. Меньше насыщенных жиров, больше клетчатки.',ok:'В норме.'},
+  apoa1:{low:'Мало защитных частиц. Аэробные нагрузки, рыбий жир.',ok:'В норме.'},
+  ldl:{high:'ЛПНП повышен. Диета и движение.',ok:'В норме.'},
+  hdl:{low:'ЛПВП снижен. Аэробные нагрузки, рыбий жир.',ok:'В норме.'},
+  trig:{high:'Повышены — убрать сладкое и алкоголь, рыбий жир.',ok:'В норме.'},
+  tsh:{high:'Щитовидка работает медленно. Объясняет усталость, набор веса.',low:'Щитовидка слишком активна.',warn:'На верхней границе.',ok:'Щитовидная железа в норме.'},
+  ft3:{low:'Т3 снижен.',ok:'В норме.'},ft4:{low:'Т4 снижен.',ok:'В норме.'},
+  tt:{low:'Тестостерон снижен. Объясняет усталость, снижение мотивации.',ok:'В норме.'},
+  ftest:{low:'Свободный тестостерон снижен. Связано с воспалением и нехваткой D.',ok:'В норме.'},
+  vitd:{low:'Витамин D почти отсутствует. D3 7000-10000 МЕ плюс K2 200 мкг.',warn:'Субоптимален. D3 2000-5000 МЕ.',ok:'В норме.'},
+  ferr:{low:'Запасы железа низкие. Усталость, туман в голове. Бисглицинат железа плюс витамин C.',high:'Повышен.',ok:'В норме.'},
+  hcy:{high:'Метилкобаламин плюс метилфолат плюс B6.',ok:'В норме.'},
+  b12:{low:'Снижен. Метилкобаламин 1000 мкг/день.',ok:'В норме.'},
+  folate:{low:'Снижен. Метилфолат.',ok:'В норме.'},
+  cort:{low:'Кортизол утром низкий.',high:'Организм в режиме стресса.',ok:'В норме.'},
+  shbg:{ok:'В норме.'},mgrbc:{ok:'В норме.'},feser:{ok:'В норме.'},transf:{ok:'В норме.'},tsat:{ok:'В норме.'},neut:{ok:'В норме.'},lymph:{ok:'В норме.'}
+};
+
+function getRec(key,st,val,m){
+  var r=REC[key];if(!r)return'Проконсультируйтесь с врачом.';
+  if(st==='ok'||st==='nodata')return r.ok||'В норме.';
+  if(st==='warn')return r.warn||(val<(m.refMin||Infinity)?r.low:r.high)||r.ok||'';
+  if(m.refMax!=null&&parseFloat(val)>m.refMax)return r.high||r.ok||'';
+  if(m.refMin!=null&&parseFloat(val)<m.refMin)return r.low||r.ok||'';
+  return r.ok||'';
+}
+function getSt(m,val){
+  if(val===''||val==null)return'nodata';
+  var v=parseFloat(val);if(isNaN(v))return'nodata';
+  if(m.refMin!=null&&v<m.refMin)return(m.refMin-v)/m.refMin>0.15?'alert':'warn';
+  if(m.refMax!=null&&v>m.refMax)return(v-m.refMax)/m.refMax>0.15?'alert':'warn';
+  return'ok';
+}
+function getTraj(m,pv,cv){
+  if(pv==null||cv==null)return'nd';
+  var p=parseFloat(pv),c=parseFloat(cv);
+  if(isNaN(p)||isNaN(c)||p===0)return'nd';
+  var ss=function(s){return s==='ok'?2:s==='warn'?1:0;};
+  var ps=getSt(m,p),cs=getSt(m,c);
+  if(ss(cs)>ss(ps))return'imp';if(ss(cs)<ss(ps))return'wor';
+  var ch=(c-p)/Math.abs(p);if(Math.abs(ch)<0.05)return'stb';
+  if(m.dir==='lower')return c<p?'imp':'wor';
+  if(m.dir==='higher')return c>p?'imp':'wor';
+  var ctr=((m.refMin||0)+(m.refMax||0))/2;
+  return Math.abs(c-ctr)<Math.abs(p-ctr)?'imp':'wor';
+}
+function refS(m){
+  var s='';
+  if(m.refMin!=null&&m.refMax!=null)s=m.refMin+' - '+m.refMax;
+  else if(m.refMin!=null)s='>'+m.refMin;
+  else if(m.refMax!=null)s='<'+m.refMax;
+  return s||'-';
+}
+
+var METS=[
+  {key:'sleep',label:'Качество сна',icon:'ti-moon',type:'scale',ci:function(v){return v<=4;},cmt:'Что помешало?'},
+  {key:'eam',label:'Энергия утром',icon:'ti-sun',type:'scale',ci:function(v){return v<=4;},cmt:'Почему мало энергии?'},
+  {key:'epm',label:'Энергия вечером',icon:'ti-moon-2',type:'scale',ci:function(v){return v<=4;},cmt:'Что повлияло?'},
+  {key:'stress',label:'Уровень стресса',icon:'ti-brain',type:'scale',ci:function(v){return v>=7;},cmt:'Что вызвало стресс?',inv:true},
+  {key:'recovery',label:'Восстановление',icon:'ti-run',type:'radio',opts:['Легко','Норм','Тяжело'],ci:function(v){return v==='Тяжело';},cmt:'Что даётся тяжело?'},
+  {key:'libido',label:'Либидо',icon:'ti-heart',type:'radio',opts:['Да','Не уверен','Нет'],ci:function(){return false;}}
+];
+var TAGS={
+  physical:{label:'Физические ощущения',opts:['Бодрость','Усталость','Тяжесть','Головная боль','Напряжение','Лёгкость']},
+  emotion:{label:'Эмоции',opts:['Спокойствие','Тревога','Раздражение','Подавленность','Воодушевление','Апатия']},
+  cognitive:{label:'Когниции',opts:['Ясность','Туман в голове','Фокус','Рассеянность']}
+};
+
+var analyses=[],subj=[],custom=[],cE={},cT={physical:[],emotion:[],cognitive:[]},cC={};
+
+function ls(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function lss(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+function init(){
+  document.getElementById('aDate').value=new Date().toISOString().split('T')[0];
+  analyses=ls('ha_an')||[];
+  subj=ls('ha_su')||[];
+  custom=ls('ha_cu')||[];
+  buildForm();renderCrows();renderTracker();
+}
+
+function showTab(tab,el){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+  if(tab==='table')renderTable();
+  else if(tab==='tracker')renderTracker();
+  else if(tab==='analytics')renderAnalytics();
+  else if(tab==='state')renderState();
+}
+
+function buildForm(){
+  var html='';
+  G.forEach(function(g){
+    html+='<div class="grp"><div class="gh" onclick="tog(this)"><span>'+g.label+'<span class="gc">'+g.markers.length+' показател'+(g.markers.length===1?'ь':'я')+'</span></span><i class="ti ti-chevron-down chev"></i></div><div class="gb h">';
+    g.markers.forEach(function(m){
+      html+='<div class="mr"><div class="ml">'+m.label+'<small>'+m.unit+'</small></div>';
+      html+='<input type="number" step="any" class="mi'+(m.auto?' auto':'')+'" id="i-'+m.key+'"'+(m.auto?' readonly placeholder="авто"':' placeholder="-"')+'>';
+      html+='<div class="rh">'+refS(m)+'</div></div>';
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('grpsC').innerHTML=html;
+  document.getElementById('i-glucose').addEventListener('input',calcHOMA);
+  document.getElementById('i-insulin').addEventListener('input',calcHOMA);
+}
+
+function tog(h){h.classList.toggle('open');h.nextElementSibling.classList.toggle('h');}
+
+function calcHOMA(){
+  var g=parseFloat(document.getElementById('i-glucose').value);
+  var ins=parseFloat(document.getElementById('i-insulin').value);
+  var el=document.getElementById('i-homa');
+  el.value=(!isNaN(g)&&!isNaN(ins))?((g*ins)/22.5).toFixed(2):'';
+}
+
+function addC(){
+  var n=document.getElementById('cN').value.trim();
+  var v=document.getElementById('cV').value.trim();
+  var u=document.getElementById('cU').value.trim();
+  if(!n)return;
+  custom.push({name:n,val:v,unit:u,id:Date.now()});
+  lss('ha_cu',custom);renderCrows();
+  document.getElementById('cN').value='';
+  document.getElementById('cV').value='';
+  document.getElementById('cU').value='';
+}
+function remC(id){custom=custom.filter(function(c){return c.id!==id;});lss('ha_cu',custom);renderCrows();}
+function renderCrows(){
+  var html='';
+  custom.forEach(function(c){
+    html+='<div class="crow"><span style="flex:1">'+c.name+'</span><span style="width:90px">'+c.val+'</span><span style="width:70px;color:var(--text3)">'+c.unit+'</span><button onclick="remC('+c.id+')"><i class="ti ti-x"></i></button></div>';
+  });
+  document.getElementById('crows').innerHTML=html;
+}
+function collectVals(){
+  var v={};
+  G.forEach(function(g){
+    g.markers.forEach(function(m){
+      var el=document.getElementById('i-'+m.key);
+      if(el&&el.value.trim()!==''){var n=parseFloat(el.value);if(!isNaN(n))v[m.key]=n;}
+    });
+  });
+  return v;
+}
+function saveA(){
+  var vals=collectVals();
+  if(!Object.keys(vals).length){alert('Введите хотя бы один показатель');return;}
+  analyses.unshift({date:document.getElementById('aDate').value||new Date().toISOString().split('T')[0],ts:Date.now(),values:vals,custom:custom.slice()});
+  lss('ha_an',analyses.slice(0,50));
+  var m=document.getElementById('smsg');m.style.display='block';
+  setTimeout(function(){m.style.display='none';},2500);
+}
+function clrForm(){
+  G.forEach(function(g){g.markers.forEach(function(m){var el=document.getElementById('i-'+m.key);if(el)el.value='';});});
+}
+
+var DC={hgb:138,wbc:6.2,plt:248,neut:62,lymph:28,hscrp:2.4,glucose:5.9,insulin:11.8,apob:1.18,apoa1:1.4,ldl:3.9,hdl:1.3,trig:1.4,tsh:3.1,ft3:4.2,ft4:14.2,tt:14.5,ftest:6.2,shbg:35,cort:420,vitd:22,mgrbc:1.8,ferr:24,feser:15,transf:2.8,tsat:22,hcy:12.5,b12:280,folate:18};
+var DP={hgb:142,wbc:6.5,plt:255,neut:60,lymph:30,hscrp:3.1,glucose:6.1,insulin:13.2,apob:1.24,apoa1:1.3,ldl:4.1,hdl:1.2,trig:1.6,tsh:3.3,ft3:4.0,ft4:13.8,tt:13.8,ftest:5.9,shbg:36,cort:430,vitd:18,mgrbc:1.7,ferr:20,feser:13,transf:2.9,tsat:20,hcy:13.8,b12:250,folate:16};
+
+function demoFill(){
+  if(!analyses.some(function(a){return a.date==='2025-02-15';})){
+    analyses.push({date:'2025-02-15',ts:Date.now()-7776000000,values:DP,custom:[]});
+    lss('ha_an',analyses);
+  }
+  document.getElementById('aDate').value='2025-05-18';
+  for(var k in DC){var el=document.getElementById('i-'+k);if(el)el.value=DC[k];}
+  document.querySelectorAll('.gh:not(.open)').forEach(function(h){h.classList.add('open');h.nextElementSibling.classList.remove('h');});
+  calcHOMA();
+  if(!subj.length){
+    subj=[
+      {date:'2025-05-18',ts:Date.now(),sleep:5,eam:4,epm:5,stress:7,recovery:'Норм',libido:'Не уверен',tp:{physical:['Усталость'],emotion:['Тревога'],cognitive:['Туман в голове']},tc:{sleep:'Долго засыпал',stress:'Много задач'}},
+      {date:'2025-05-17',ts:Date.now()-86400000,sleep:4,eam:3,epm:4,stress:8,recovery:'Тяжело',libido:'Нет',tp:{physical:['Усталость','Напряжение'],emotion:['Раздражение'],cognitive:['Рассеянность']},tc:{stress:'Тяжёлый день'}},
+      {date:'2025-05-16',ts:Date.now()-172800000,sleep:6,eam:5,epm:5,stress:6,recovery:'Норм',libido:'Не уверен',tp:{physical:['Тяжесть'],emotion:['Спокойствие'],cognitive:['Фокус']},tc:{}},
+      {date:'2025-05-15',ts:Date.now()-259200000,sleep:7,eam:6,epm:6,stress:5,recovery:'Норм',libido:'Да',tp:{physical:['Бодрость'],emotion:['Спокойствие'],cognitive:['Ясность']},tc:{}},
+      {date:'2025-05-14',ts:Date.now()-345600000,sleep:5,eam:4,epm:5,stress:7,recovery:'Тяжело',libido:'Нет',tp:{physical:['Усталость'],emotion:['Апатия'],cognitive:['Туман в голове']},tc:{}},
+      {date:'2025-05-13',ts:Date.now()-432000000,sleep:6,eam:5,epm:6,stress:6,recovery:'Норм',libido:'Не уверен',tp:{physical:[],emotion:['Тревога'],cognitive:['Фокус']},tc:{}},
+      {date:'2025-05-12',ts:Date.now()-518400000,sleep:8,eam:7,epm:7,stress:4,recovery:'Легко',libido:'Да',tp:{physical:['Лёгкость'],emotion:['Воодушевление'],cognitive:['Ясность']},tc:{}}
+    ];
+    lss('ha_su',subj);
+  }
+}
+
+function renderTable(){
+  var cont=document.getElementById('tblC');
+  if(!analyses.length){cont.innerHTML='<div class="empty"><i class="ti ti-chart-line"></i>Нет анализов. Введите данные во вкладке "Ввод анализа".</div>';return;}
+  var lat=analyses[0],prv=analyses[1]||null;
+  var lv=lat.values||{},pv=prv?prv.values||{}:{};
+  var ok=0,wn=0,al=0;
+  G.forEach(function(g){g.markers.forEach(function(m){var s=getSt(m,lv[m.key]);if(s==='ok')ok++;else if(s==='warn')wn++;else if(s==='alert')al++;});});
+  var pd=prv?prv.date.split('-').slice(1).join('.'):'Было';
+  var ld=lat.date.split('-').slice(1).join('.');
+  function badge(st){
+    if(st==='ok')return'<span class="badge ok">norm</span>';
+    if(st==='warn')return'<span class="badge warn">~</span>';
+    if(st==='alert')return'<span class="badge alert">!</span>';
+    return'<span class="badge nd">-</span>';
+  }
+  function tdirHTML(tr){
+    if(tr==='imp')return'<span class="tdir imp"><i class="ti ti-trending-up"></i> лучше</span>';
+    if(tr==='wor')return'<span class="tdir wor"><i class="ti ti-trending-down"></i> хуже</span>';
+    if(tr==='stb')return'<span class="tdir stb">стабильно</span>';
+    return'<span class="tdir">-</span>';
+  }
+  var html='<div class="sum"><span class="sp ok">norm: '+ok+'</span>'+(wn?'<span class="sp warn">~ граница: '+wn+'</span>':'')+(al?'<span class="sp alert">! вне нормы: '+al+'</span>':'')+'</div>';
+  html+='<div class="tbl"><div class="th"><span>Показатель</span><span>Норма</span><span>'+pd+'</span><span>'+ld+'</span><span>Статус</span><span>Тренд</span><span></span></div>';
+  G.forEach(function(g){
+    var anyData=false;
+    var ghtml='';
+    g.markers.forEach(function(m){
+      var cv=lv[m.key],pvv=pv[m.key];
+      if(cv==null&&pvv==null)return;
+      anyData=true;
+      var st=getSt(m,cv),tr=getTraj(m,pvv,cv),rec=getRec(m.key,st,cv,m);
+      var hdots='';
+      analyses.slice(0,5).reverse().forEach(function(a){
+        var v=a.values[m.key];var s=v!=null?getSt(m,v):'nd';
+        hdots+='<div class="dd '+s+'" title="'+a.date+': '+(v!=null?v:'-')+'"></div><span class="dv">'+(v!=null?v:'-')+'</span><span class="da"> </span>';
+      });
+      ghtml+='<div class="trow">';
+      ghtml+='<div class="tr2" onclick="togDet(\''+m.key+'\')">';
+      ghtml+='<div class="tn">'+m.label+'<small>'+m.unit+'</small></div>';
+      ghtml+='<div class="tref">'+refS(m)+'</div>';
+      ghtml+='<div class="tv '+(pvv!=null?'':'nd')+'">'+(pvv!=null?pvv:'-')+'</div>';
+      ghtml+='<div class="tv cur '+(cv!=null?'':'nd')+'">'+(cv!=null?cv:'-')+'</div>';
+      ghtml+=badge(st)+tdirHTML(tr);
+      ghtml+='<button class="xbtn" id="xb-'+m.key+'">+</button>';
+      ghtml+='</div>';
+      ghtml+='<div class="det" id="det-'+m.key+'">';
+      if(analyses.length>1)ghtml+='<div class="dh">'+hdots+'</div>';
+      ghtml+='<div class="drec">'+rec+'</div>';
+      ghtml+='</div></div>';
+    });
+    if(anyData){html+='<div class="tgsep">'+g.label+'</div>'+ghtml;}
+  });
+  html+='</div>';
+  cont.innerHTML=html;
+}
+function togDet(key){
+  var d=document.getElementById('det-'+key);
+  var b=document.getElementById('xb-'+key);
+  var o=d.classList.toggle('show');
+  b.textContent=o?'-':'+';
+}
+
+function renderTracker(){
+  var today=new Date().toISOString().split('T')[0];
+  var te=null;
+  subj.forEach(function(e){if(e.date===today)te=e;});
+  if(te){
+    cE={};for(var k in te){cE[k]=te[k];}
+    cT={physical:(te.tp&&te.tp.physical?te.tp.physical.slice():[]),emotion:(te.tp&&te.tp.emotion?te.tp.emotion.slice():[]),cognitive:(te.tp&&te.tp.cognitive?te.tp.cognitive.slice():[])};
+    cC={};for(var k2 in te.tc){cC[k2]=te.tc[k2];}
+  }else{cE={};cT={physical:[],emotion:[],cognitive:[]};cC={};}
+  var ds=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'2-digit',month:'long'});
+  var h='<div class="tdate"><i class="ti ti-calendar" style="font-size:15px"></i>'+ds;
+  if(te)h+='<span style="padding:3px 10px;border-radius:999px;background:var(--gbg);color:var(--green);font-size:11px;font-weight:500;margin-left:6px">Уже заполнено</span>';
+  h+='</div>';
+  METS.forEach(function(m){
+    var cv=cE[m.key];
+    if(m.type==='scale'){
+      h+='<div class="mc"><div class="mch"><span class="mct"><i class="ti '+m.icon+'" style="font-size:15px"></i>'+m.label+'</span>';
+      if(cv!=null){var vcls=m.inv?(cv>=7?'low':cv>=4?'mid':'high'):(cv<=3?'low':cv<=6?'mid':'high');h+='<span class="mcv '+vcls+'">'+cv+'/10</span>';}
+      h+='</div><div class="scr">';
+      for(var n=1;n<=10;n++){
+        var cls='';
+        if(cv===n){cls=m.inv?(n<=3?'sh':n<=6?'sm':'sl'):(n<=3?'sl':n<=6?'sm':'sh');}
+        h+='<button class="sb '+cls+'" onclick="selS(\''+m.key+'\','+n+',this,'+(m.inv?'true':'false')+')">'+n+'</button>';
+      }
+      h+='</div>';
+      if(m.cmt){var showC=cv!=null&&m.ci&&m.ci(cv);h+='<div class="cmt" id="cmt-'+m.key+'" style="display:'+(showC?'block':'none')+'"><textarea placeholder="'+m.cmt+'" onchange="cC[\''+m.key+'\']=this.value">'+(cC[m.key]||'')+'</textarea></div>';}
+      h+='</div>';
+    }else if(m.type==='radio'){
+      h+='<div class="mc"><div class="mch"><span class="mct"><i class="ti '+m.icon+'" style="font-size:15px"></i>'+m.label+'</span></div><div class="rr">';
+      m.opts.forEach(function(o){h+='<button class="rb'+(cv===o?' sel':'')+'" onclick="selR(\''+m.key+'\',\''+o+'\',this)">'+o+'</button>';});
+      h+='</div>';
+      if(m.cmt){var showC2=cv&&m.ci&&m.ci(cv);h+='<div class="cmt" id="cmt-'+m.key+'" style="display:'+(showC2?'block':'none')+'"><textarea placeholder="'+m.cmt+'" onchange="cC[\''+m.key+'\']=this.value">'+(cC[m.key]||'')+'</textarea></div>';}
+      h+='</div>';
+    }
+  });
+  var tagKeys=Object.keys(TAGS);
+  tagKeys.forEach(function(gk){
+    var gt=TAGS[gk];
+    h+='<div class="tlbl">'+gt.label+'</div><div class="mc"><div class="tg">';
+    gt.opts.forEach(function(o){h+='<button class="tp'+(cT[gk]&&cT[gk].indexOf(o)>-1?' sel':'')+'" onclick="togTag(\''+gk+'\',\''+o+'\',this)">'+o+'</button>';});
+    h+='</div></div>';
+  });
+  h+='<div class="btn-row"><button class="btn p" onclick="saveTr()"><i class="ti ti-check"></i> Сохранить запись</button></div>';
+  document.getElementById('panel-tracker').innerHTML=h;
+}
+
+function selS(key,val,btn,inv){
+  cE[key]=val;
+  var row=btn.closest('.scr');
+  row.querySelectorAll('.sb').forEach(function(b,i){
+    b.classList.remove('sl','sm','sh');
+    if(i+1===val)b.classList.add(inv==='true'?(val<=3?'sh':val<=6?'sm':'sl'):(val<=3?'sl':val<=6?'sm':'sh'));
+  });
+  var mc=btn.closest('.mc');
+  var valEl=mc.querySelector('.mcv');
+  if(!valEl){valEl=document.createElement('span');mc.querySelector('.mch').appendChild(valEl);}
+  var cls=inv==='true'?(val>=7?'low':val>=4?'mid':'high'):(val<=3?'low':val<=6?'mid':'high');
+  valEl.className='mcv '+cls;valEl.textContent=val+'/10';
+  var m=null;METS.forEach(function(x){if(x.key===key)m=x;});
+  if(m&&m.ci){var cd=document.getElementById('cmt-'+key);if(cd)cd.style.display=m.ci(val)?'block':'none';}
+}
+function selR(key,val,btn){
+  cE[key]=val;
+  btn.closest('.rr').querySelectorAll('.rb').forEach(function(b){b.classList.remove('sel');});
+  btn.classList.add('sel');
+  var m=null;METS.forEach(function(x){if(x.key===key)m=x;});
+  if(m&&m.ci){var cd=document.getElementById('cmt-'+key);if(cd)cd.style.display=m.ci(val)?'block':'none';}
+}
+function togTag(group,tag,btn){
+  var idx=cT[group].indexOf(tag);
+  if(idx===-1)cT[group].push(tag);else cT[group].splice(idx,1);
+  btn.classList.toggle('sel',cT[group].indexOf(tag)>-1);
+}
+function saveTr(){
+  var hasD=false;
+  for(var k in cE){if(cE[k]!=null){hasD=true;break;}}
+  if(!hasD){var tagKeys=Object.keys(cT);tagKeys.forEach(function(k){if(cT[k].length)hasD=true;});}
+  if(!hasD){alert('Заполни хотя бы один показатель');return;}
+  var today=new Date().toISOString().split('T')[0];
+  subj=subj.filter(function(e){return e.date!==today;});
+  var entry={date:today,ts:Date.now()};
+  for(var k in cE){entry[k]=cE[k];}
+  entry.tp={physical:cT.physical.slice(),emotion:cT.emotion.slice(),cognitive:cT.cognitive.slice()};
+  entry.tc={};for(var k2 in cC){entry.tc[k2]=cC[k2];}
+  subj.unshift(entry);
+  lss('ha_su',subj.slice(0,365));
+  renderTracker();
+}
+
+function avg(key,days){
+  var cut=Date.now()-days*86400000;
+  var vals=[];
+  subj.forEach(function(e){if(e.ts>cut&&typeof e[key]==='number')vals.push(e[key]);});
+  return vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:null;
+}
+function last7(key){
+  var res=[];
+  for(var i=6;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);var ds=d.toISOString().split('T')[0];
+    var found=null;subj.forEach(function(e){if(e.date===ds&&typeof e[key]==='number')found=e[key];});
+    res.push(found);
+  }
+  return res;
+}
+function mCls(key,val){
+  var m=null;METS.forEach(function(x){if(x.key===key)m=x;});
+  if(!m||val==null)return'nd';
+  if(m.inv)return val>=7?'low':val>=4?'mid':'high';
+  return val<=3?'low':val<=6?'mid':'high';
+}
+function calcTrend(key){
+  var r=avg(key,7);var cut=Date.now()-7*86400000;var cut2=Date.now()-14*86400000;
+  var old=[];subj.forEach(function(e){if(e.ts<cut&&e.ts>cut2&&typeof e[key]==='number')old.push(e[key]);});
+  if(!r||!old.length)return'stb';
+  var oa=old.reduce(function(a,b){return a+b;},0)/old.length;var diff=r-oa;
+  var m=null;METS.forEach(function(x){if(x.key===key)m=x;});
+  if(Math.abs(diff)<0.3)return'stb';
+  return(m&&m.inv?(diff<0?'imp':'wor'):(diff>0?'imp':'wor'));
+}
+
+var SREC={
+  sleep:{low:'Сон ниже 5 — серьёзно. Фиксированное время сна + магний 300 мг перед сном.',mid:'Сон средний. Убрать экраны за час до сна.',high:'Сон хороший.'},
+  eam:{low:'Низкая утренняя энергия — часто дефицит ферритина или витамина D.',mid:'Умеренная энергия.',high:'Хорошая утренняя энергия.'},
+  epm:{low:'Энергия падает к вечеру. Убрать простые углеводы в обед.',mid:'Умеренная.',high:'Хорошая энергия к вечеру.'},
+  stress:{high:'Хронический стресс снижает тестостерон. 10 минут тишины каждый день.',mid:'Умеренный стресс.',low:'Стресс низкий.'}
+};
+function srec(key,val){var r=SREC[key];if(!r||val==null)return'Недостаточно данных.';var c=mCls(key,val);return(r[c]||'В норме.');}
+
+function renderAnalytics(){
+  var cont=document.getElementById('panel-analytics');
+  if(!subj.length){cont.innerHTML='<div class="empty"><i class="ti ti-chart-area"></i>Нет записей. Заполни трекер.</div>';return;}
+  var today=new Date().toISOString().split('T')[0];
+  var te=null;subj.forEach(function(e){if(e.date===today)te=e;});
+  var topK=['sleep','eam','stress'];
+  var cards='';
+  topK.forEach(function(key){
+    var m=null;METS.forEach(function(x){if(x.key===key)m=x;});
+    var tv=te&&te[key]!=null?te[key]:null;var w=avg(key,7);var v=tv!=null?tv:w;
+    if(v==null){cards+='<div class="sc"><div class="sv nd">-</div><div class="sl2">'+m.label+'</div></div>';return;}
+    cards+='<div class="sc"><div class="sv '+mCls(key,v)+'">'+v.toFixed(1)+'</div><div class="sl2">'+m.label+'</div></div>';
+  });
+  var rows='';
+  METS.forEach(function(m){
+    if(m.type!=='scale')return;
+    var tv=te&&te[m.key]!=null?te[m.key]:null;var wv=avg(m.key,7);var mv=avg(m.key,30);var tr=calcTrend(m.key);
+    function fmt(v){return v==null?'<span class="av nd">-</span>':'<span class="av '+mCls(m.key,v)+'">'+v.toFixed(1)+'</span>';}
+    var trH='';
+    if(tr==='imp')trH='<span class="at2 imp"><i class="ti ti-trending-up" style="font-size:11px"></i> лучше</span>';
+    else if(tr==='wor')trH='<span class="at2 wor"><i class="ti ti-trending-down" style="font-size:11px"></i> хуже</span>';
+    else trH='<span class="at2 stb">стабильно</span>';
+    var dots='';last7(m.key).forEach(function(v){dots+='<div class="adot '+mCls(m.key,v)+'" title="'+(v!=null?v:'-')+'"></div>';});
+    rows+='<div class="atr"><div class="atm" onclick="togAD(\''+m.key+'\')">';
+    rows+='<span class="an"><i class="ti '+m.icon+'" style="font-size:13px;margin-right:5px"></i>'+m.label+'</span>';
+    rows+=fmt(tv)+fmt(wv)+fmt(mv)+trH+'<button class="axb" id="axb-'+m.key+'">+</button></div>';
+    rows+='<div class="adt" id="adt-'+m.key+'"><div class="adots">'+dots+'<span style="font-size:11px;color:var(--text3);margin-left:4px">7 дней</span></div><div class="drec">'+srec(m.key,wv!=null?wv:tv)+'</div></div></div>';
+  });
+  cont.innerHTML='<div class="scards">'+cards+'</div><div class="atbl"><div class="ath"><span>Метрика</span><span style="text-align:center">Сегодня</span><span style="text-align:center">7 дней</span><span style="text-align:center">30 дней</span><span>Тренд</span><span></span></div>'+rows+'</div>';
+}
+function togAD(key){var d=document.getElementById('adt-'+key),b=document.getElementById('axb-'+key);var o=d.classList.toggle('show');b.textContent=o?'-':'+';}
+
+function calcZones(){
+  var lv=analyses.length?analyses[0].values||{}:{};
+  var e=50;
+  var sl=avg('sleep',7);if(sl!=null)e+=(sl/10*50-25);
+  var ea=avg('eam',7);if(ea!=null)e+=(ea/10*50-25);
+  if(lv.ferr!=null&&AM.ferr){var sf=getSt(AM.ferr,lv.ferr);e+=sf==='ok'?10:sf==='warn'?0:-15;}
+  if(lv.vitd!=null&&AM.vitd){var sd=getSt(AM.vitd,lv.vitd);e+=sd==='ok'?10:sd==='warn'?0:-15;}
+  var inf=70;
+  if(lv.hscrp!=null&&AM.hscrp){var sc=getSt(AM.hscrp,lv.hscrp);inf=sc==='ok'?80:sc==='warn'?55:30;}
+  var st=avg('stress',7);if(st!=null)inf=(inf+(10-st)/10*100)/2;
+  var met=70;
+  ['homa','glucose','apob'].forEach(function(k){if(lv[k]!=null&&AM[k]){var s=getSt(AM[k],lv[k]);met+=s==='ok'?8:s==='warn'?-5:-20;}});
+  var hor=70;
+  ['ftest','tt','tsh'].forEach(function(k){if(lv[k]!=null&&AM[k]){var s=getSt(AM[k],lv[k]);hor+=s==='ok'?8:s==='warn'?-5:-15;}});
+  var lib=subj.length?subj[0].libido:null;if(lib==='Да')hor+=10;else if(lib==='Нет')hor-=15;
+  var rec=65;var rv=subj.length?subj[0].recovery:null;if(rv==='Легко')rec=85;else if(rv==='Тяжело')rec=35;
+  ['hcy','b12'].forEach(function(k){if(lv[k]!=null&&AM[k]){var s=getSt(AM[k],lv[k]);rec+=s==='ok'?5:s==='warn'?-5:-12;}});
+  function cl(v){return Math.round(Math.max(0,Math.min(100,v)));}
+  return[{id:'energy',name:'Энергия',score:cl(e)},{id:'inflam',name:'Воспаление',score:cl(inf)},{id:'meta',name:'Метаболизм',score:cl(met)},{id:'hormones',name:'Гормоны',score:cl(hor)},{id:'recovery',name:'Восстановление',score:cl(rec)}];
+}
+function zc(s){return s>=68?'#97C459':s>=44?'#EF9F27':'#E24B4A';}
+function zcls(s){return s>=68?'high':s>=44?'mid':'low';}
+function human(zones){
+  function c(id){var z=null;zones.forEach(function(x){if(x.id===id)z=x;});return z?zc(z.score):'#ddd';}
+  return'<svg width="130" height="210" viewBox="0 0 130 210" style="display:block;margin:0 auto 12px">'
+    +'<circle cx="65" cy="26" r="20" fill="'+c('energy')+'" opacity=".9"/>'
+    +'<rect x="57" y="44" width="16" height="12" fill="'+c('energy')+'" opacity=".5"/>'
+    +'<rect x="32" y="54" width="66" height="46" rx="10" fill="'+c('inflam')+'" opacity=".9"/>'
+    +'<rect x="34" y="97" width="62" height="36" rx="8" fill="'+c('meta')+'" opacity=".9"/>'
+    +'<rect x="8" y="54" width="22" height="58" rx="11" fill="'+c('hormones')+'" opacity=".9"/>'
+    +'<rect x="100" y="54" width="22" height="58" rx="11" fill="'+c('hormones')+'" opacity=".9"/>'
+    +'<rect x="34" y="130" width="26" height="68" rx="11" fill="'+c('recovery')+'" opacity=".9"/>'
+    +'<rect x="70" y="130" width="26" height="68" rx="11" fill="'+c('recovery')+'" opacity=".9"/>'
+    +'<circle cx="56" cy="21" r="3" fill="rgba(255,255,255,.5)"/>'
+    +'<circle cx="74" cy="21" r="3" fill="rgba(255,255,255,.5)"/>'
+    +'</svg>';
+}
+function renderState(){
+  var cont=document.getElementById('panel-state');
+  if(!analyses.length&&!subj.length){cont.innerHTML='<div class="empty"><i class="ti ti-user"></i>Добавь анализы и самочувствие</div>';return;}
+  var zones=calcZones();
+  var score=0;zones.forEach(function(z){score+=z.score;});score=Math.round(score/zones.length);
+  var scol=score>=70?'var(--green)':score>=45?'var(--amber)':'var(--red)';
+  var slbl=score>=75?'Хорошее состояние':score>=55?'Требует внимания':score>=35?'Есть проблемы':'Критично';
+  var imp=0,wor=0;
+  if(analyses.length>=2){
+    var lv=analyses[0].values||{},pv=analyses[1].values||{};
+    G.forEach(function(g){g.markers.forEach(function(m){var cv=lv[m.key],pvv=pv[m.key];if(cv==null||pvv==null)return;var t=getTraj(m,pvv,cv);if(t==='imp')imp++;else if(t==='wor')wor++;});});
+  }
+  ['sleep','eam','stress'].forEach(function(k){var t=calcTrend(k);if(t==='imp')imp++;else if(t==='wor')wor++;});
+  var traj=imp>wor*1.5?'imp':wor>imp*1.5?'wor':'stb';
+  var tbH='';
+  if(traj==='imp')tbH='<span class="tbadge imp"><i class="ti ti-trending-up"></i> Улучшается</span>';
+  else if(traj==='wor')tbH='<span class="tbadge wor"><i class="ti ti-trending-down"></i> Ухудшается</span>';
+  else tbH='<span class="tbadge stb"><i class="ti ti-minus"></i> Стабильно</span>';
+  var sigs=[];
+  if(analyses.length){
+    var lv2=analyses[0].values||{};
+    G.forEach(function(g){g.markers.forEach(function(m){var v=lv2[m.key];if(v==null)return;var s=getSt(m,v);if(s==='alert')sigs.push({level:'low',text:m.label+' вне нормы - '+v+' '+(m.unit||'')});else if(s==='warn')sigs.push({level:'mid',text:m.label+' на границе - '+v+' '+(m.unit||'')});});});
+  }
+  var sl7=avg('sleep',7);if(sl7!=null&&sl7<5)sigs.push({level:'low',text:'Средний сон: '+sl7.toFixed(1)+'/10'});
+  var ea7=avg('eam',7);if(ea7!=null&&ea7<5)sigs.push({level:'mid',text:'Средняя энергия утром: '+ea7.toFixed(1)+'/10'});
+  var st7=avg('stress',7);if(st7!=null&&st7>6)sigs.push({level:'mid',text:'Средний стресс: '+st7.toFixed(1)+'/10'});
+  sigs.sort(function(a,b){return(a.level==='low'?0:1)-(b.level==='low'?0:1);});
+  var sigH='';
+  sigs.slice(0,6).forEach(function(s){sigH+='<div class="si"><div class="sd '+s.level+'"></div><span>'+s.text+'</span></div>';});
+  var zbars='';
+  zones.forEach(function(z){zbars+='<div class="zr"><span class="zn">'+z.name+'</span><div class="zw"><div class="zb '+zcls(z.score)+'" style="width:'+z.score+'%"></div></div><span class="zs">'+z.score+'</span></div>';});
+  var html='<div class="stlay">';
+  html+='<div style="text-align:center">'+human(zones)+'<div class="sbig" style="color:'+scol+'">'+score+'</div><div class="slbl">'+slbl+'</div><div style="font-size:11px;color:var(--text3);margin-top:2px">из 100</div></div>';
+  html+='<div>'+tbH+'<div class="zl">'+zbars+'</div></div></div>';
+  html+='<div class="seclbl">КЛЮЧЕВЫЕ СИГНАЛЫ</div>';
+  html+='<div class="sigs">'+(sigH||'<p style="font-size:13px;color:var(--text3)">Всё в норме или данных недостаточно</p>')+'</div>';
+  cont.innerHTML=html;
+}
+
+init();
+</script>
+</body>
+</html>
